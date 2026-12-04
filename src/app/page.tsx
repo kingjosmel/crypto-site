@@ -131,10 +131,10 @@ export default async function Home() {
               </div>
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 mb-1">
-                  100% Lifetime Authenticity
+                  Pre-Shipment Photo Approval
                 </h3>
                 <p className="text-xs text-neutral-500 leading-relaxed">
-                  Every bag, shoe, and garment is physically inspected by specialists in New York. Includes original packaging, serial tags, and provenance papers.
+                  Every piece is physically inspected in New York. We send high-res photos of your exact serialized piece &amp; box before courier pickup—full instant refund if you don&apos;t approve.
                 </p>
               </div>
             </div>
@@ -145,10 +145,10 @@ export default async function Home() {
               </div>
               <div>
                 <h3 className="text-xs font-bold uppercase tracking-[0.12em] text-neutral-900 mb-1">
-                  14-Day Buyer Protection
+                  Extra 5% Off With Crypto
                 </h3>
                 <p className="text-xs text-neutral-500 leading-relaxed">
-                  Check out with Visa, Mastercard, Amex, PayPal, or crypto—backed by full transit insurance and a 14-day return guarantee.
+                  Check out with Card, PayPal, or pay with BTC, ETH, or SOL for an automatic extra 5% discount—backed by 14-day Buyer Protection.
                 </p>
               </div>
             </div>

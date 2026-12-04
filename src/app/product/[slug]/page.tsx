@@ -118,7 +118,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                 {product.name}
               </h1>
 
-              <div className="flex flex-wrap items-baseline gap-3 mb-4">
+              <div className="flex flex-wrap items-baseline gap-3 mb-2">
                 <span className="font-mono text-2xl sm:text-3xl font-bold text-[#b91c1c] tabular-nums">
                   {formatPrice(product.priceCents)}
                 </span>
@@ -131,6 +131,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   USD · Insured USA Shipping Included
                 </span>
               </div>
+
+              <p className="text-xs text-[#047857] font-medium mb-4">
+                Extra 5% off with Crypto:{" "}
+                <span className="font-mono font-bold tabular-nums">
+                  {formatPrice(Math.round(product.priceCents * 0.95))}
+                </span>{" "}
+                when paying with BTC, ETH, or SOL at checkout
+              </p>
 
               {/* Status Indicator */}
               <div className="flex items-center justify-between text-xs font-medium text-[#047857] bg-[#10b981]/8 border border-[#10b981]/25 px-3.5 py-2.5 rounded-xs mb-6">
@@ -225,7 +233,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="w-5 h-5 rounded-full bg-neutral-900 text-white flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5">3</span>
-                    <p><strong>Pre-Dispatch Preparation:</strong> Our specialists verify packaging and recorded accessories against the piece&apos;s Northstar Verified ID before courier collection.</p>
+                    <p><strong>Pre-Shipment Photo Approval:</strong> We send high-res photos of your exact serialized piece &amp; box before courier pickup—full instant refund if you don&apos;t approve.</p>
                   </div>
                   <div className="flex items-start gap-2">
                     <span className="w-5 h-5 rounded-full bg-neutral-900 text-white flex items-center justify-center font-mono text-[10px] shrink-0 mt-0.5">4</span>

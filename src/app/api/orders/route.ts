@@ -37,6 +37,7 @@ export async function POST(request: NextRequest) {
       escrowAddress,
       refundWallet,
       refundWalletAddress,
+      discountApplied,
     } = body;
 
     if (!email || !items || !Array.isArray(items) || items.length === 0 || !shippingAddress) {
@@ -95,6 +96,7 @@ export async function POST(request: NextRequest) {
       cryptoAmount,
       escrowAddress: targetEscrowAddress,
       refundWallet: walletValidation.cleaned,
+      discountApplied: Boolean(discountApplied),
       baselineTxIds,
       userId,
     });

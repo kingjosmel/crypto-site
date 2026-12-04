@@ -242,12 +242,18 @@ export function CartDrawer() {
                   <span className="font-mono font-semibold tabular-nums">-{formatPrice(totalSavingsCents)}</span>
                 </div>
               )}
+              <div className="flex justify-between items-center mb-1 text-xs text-[#047857]">
+                <span className="font-medium">Extra 5% Off with Crypto (BTC · ETH · SOL)</span>
+                <span className="font-mono font-semibold tabular-nums">
+                  Save {formatPrice(Math.round(subtotalCents * 0.05))}
+                </span>
+              </div>
               <div className="flex justify-between items-center mb-3 text-xs text-neutral-500">
                 <span>Guaranteed 24-Hour US Handover</span>
                 <span className="text-[#047857] font-semibold">Complimentary ($0.00)</span>
               </div>
-              <p className="text-[11px] text-neutral-500 mb-4 leading-normal">
-                Complimentary 24-hour US express courier delivery with full insurance and 14-day return protection.
+              <p className="text-[11px] text-neutral-600 mb-4 leading-normal bg-[#fafafa] border border-[#e5e5e5] p-2.5 rounded-xs">
+                <strong className="text-neutral-900">Pre-Shipment Photo Approval:</strong> High-res photos of your exact serialized piece &amp; box sent before pickup—full instant refund if you don&apos;t approve.
               </p>
 
               <div className="space-y-2">

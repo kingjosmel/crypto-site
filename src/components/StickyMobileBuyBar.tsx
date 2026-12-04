@@ -129,6 +129,9 @@ export function StickyMobileBuyBar({ product, triggerId = "main-purchase-cta" }:
           <span aria-hidden="true">→</span>
         </button>
       </div>
+      <p className="text-[10px] text-[#047857] font-medium text-center mt-1.5 max-w-lg mx-auto">
+        Pre-Shipment Photo Approval: exact piece &amp; box photos before pickup · Full instant refund if unapproved
+      </p>
     </div>
   );
 }

@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import { useRouter } from "next/navigation";
+import { Camera } from "lucide-react";
 import type { Product } from "@/lib/api";
 import { addToCart, openCartDrawer } from "@/lib/cart";
 
@@ -228,6 +229,13 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
           </span>
           <span aria-hidden="true">→</span>
         </button>
+
+        <div className="p-3 bg-[#f5fbf7] border border-[#a7f3d0] rounded-xs flex items-start gap-2.5 text-xs text-neutral-700 leading-relaxed">
+          <Camera className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" aria-hidden="true" />
+          <p>
+            <strong className="text-neutral-950">Pre-Shipment Photo Approval:</strong> We send high-res photos of your exact serialized piece &amp; box before courier pickup—full instant refund if you don&apos;t approve.
+          </p>
+        </div>
 
         {/* Instant Notification Toast */}
         {showToast && (

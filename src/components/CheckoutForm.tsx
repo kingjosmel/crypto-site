@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
-import { CheckCircle2, Clock, CreditCard, ExternalLink, Lock, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
+import { Camera, CheckCircle2, Clock, CreditCard, ExternalLink, Lock, RefreshCw, ShieldCheck, Wallet } from "lucide-react";
 import { formatPrice } from "@/lib/api";
 import { parseCart, writeCart, addToCart, getCartSnapshot, type CartItem } from "@/lib/cart";
 import { INITIAL_PRODUCTS } from "@/lib/catalogData";
@@ -303,8 +303,10 @@ export function CheckoutForm() {
   // Cart summary calculations
   const subtotalCents = cart.reduce((acc, item) => acc + item.priceCents * item.qty, 0);
   const discountCents = discountApplied ? Math.round(subtotalCents * 0.1) : 0; // 10% promotional code
+  const potentialCryptoSavingsCents = Math.round((subtotalCents - discountCents) * 0.05);
+  const cryptoDiscountCents = selectedPaymentMethod === "CRYPTO" ? potentialCryptoSavingsCents : 0;
   const shippingCents = 0; // Guaranteed 24-Hour Delivery is Complimentary
-  const taxableAmount = subtotalCents - discountCents;
+  const taxableAmount = Math.max(0, subtotalCents - discountCents - cryptoDiscountCents);
   const taxCents = Math.round((taxableAmount * 825) / 10000);
   const totalCents = taxableAmount + shippingCents + taxCents;
 
@@ -409,6 +411,7 @@ export function CheckoutForm() {
       cryptoAmount: calculatedCryptoAmount,
       escrowAddress: currentCrypto.address,
       refundWallet: refundWallet.trim() || undefined,
+      discountApplied,
       items: cart.map((item) => ({
         productId: item.productId,
         qty: item.qty,
@@ -1203,8 +1206,8 @@ export function CheckoutForm() {
                     aria-pressed={selectedPaymentMethod === "CRYPTO"}
                     className={`p-3.5 rounded-xs text-left transition-colors cursor-pointer ${
                       selectedPaymentMethod === "CRYPTO"
-                        ? "border-2 border-neutral-950 bg-[#fafafa]"
-                        : "border border-[#cccccc] hover:border-neutral-950 bg-white hover:bg-[#fafafa]"
+                        ? "border-2 border-[#047857] bg-[#f5fbf7]"
+                        : "border border-[#a7f3d0] hover:border-[#047857] bg-[#f9fdfb] hover:bg-[#f5fbf7]"
                     }`}
                   >
                     <div className="flex items-center justify-between gap-2 mb-1">
@@ -1212,17 +1215,12 @@ export function CheckoutForm() {
                         <Wallet className="w-3.5 h-3.5 text-[#047857]" aria-hidden="true" />
                         Crypto
                       </span>
-                      <span
-                        className={`w-3.5 h-3.5 rounded-full inline-block shrink-0 ${
-                          selectedPaymentMethod === "CRYPTO"
-                            ? "border-4 border-neutral-950"
-                            : "border border-neutral-400"
-                        }`}
-                        aria-hidden="true"
-                      />
+                      <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#047857]">
+                        Extra 5% Off
+                      </span>
                     </div>
-                    <span className="text-[11px] text-neutral-600 block">
-                      BTC · ETH · SOL
+                    <span className="text-[11px] text-neutral-700 block">
+                      BTC · ETH · SOL{potentialCryptoSavingsCents > 0 ? ` · Save ${formatPrice(potentialCryptoSavingsCents)}` : ""}
                     </span>
                   </button>
                 </div>
@@ -1395,6 +1393,16 @@ export function CheckoutForm() {
                 </div>
               ) : selectedPaymentMethod === "CRYPTO" ? (
                 <>
+                  <div className="p-3 bg-[#f5fbf7] border border-[#a7f3d0] rounded-xs flex flex-wrap items-center justify-between gap-2 text-xs text-[#065f46]">
+                    <span>
+                      <strong>Extra 5% Crypto Checkout Perk Applied:</strong> You save an additional{" "}
+                      <span className="font-mono font-bold tabular-nums">{formatPrice(cryptoDiscountCents)}</span> on top of Black Friday pricing.
+                    </span>
+                    <span className="font-mono text-[11px] font-bold uppercase tracking-wider">
+                      -{formatPrice(cryptoDiscountCents)}
+                    </span>
+                  </div>
+
                   {/* 3 Supported Assets Selector */}
                   <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
                     {(Object.keys(CRYPTO_CONFIG) as CryptoCurrency[]).map((coinKey) => {
@@ -1608,6 +1616,13 @@ export function CheckoutForm() {
               </span>
             </button>
 
+            <div className="p-3.5 bg-[#f5fbf7] border border-[#a7f3d0] rounded-xs flex items-start gap-2.5 text-xs text-neutral-700 leading-relaxed">
+              <Camera className="w-4 h-4 text-[#047857] shrink-0 mt-0.5" aria-hidden="true" />
+              <p>
+                <strong className="text-neutral-950">Pre-Shipment Photo Approval:</strong> We send high-res photos of your exact serialized piece &amp; box before courier pickup—full instant refund if you don&apos;t approve.
+              </p>
+            </div>
+
             <p className="text-center text-xs text-neutral-500">
               Guaranteed 24-hour USA delivery · 14-day return protection · 100% lifetime authenticity guarantee.
             </p>
@@ -1728,25 +1743,47 @@ export function CheckoutForm() {
               {discountApplied && (
                 <div className="flex justify-between text-[#047857]">
                   <span>Promotion (10% off)</span>
-                  <span className="font-mono font-medium">-{formatPrice(discountCents)}</span>
+                  <span className="font-mono font-medium tabular-nums">-{formatPrice(discountCents)}</span>
                 </div>
               )}
+              {selectedPaymentMethod === "CRYPTO" ? (
+                <div className="flex justify-between text-[#047857]">
+                  <span className="font-semibold">Crypto Checkout Perk (Extra 5% Off)</span>
+                  <span className="font-mono font-bold tabular-nums">-{formatPrice(cryptoDiscountCents)}</span>
+                </div>
+              ) : potentialCryptoSavingsCents > 0 ? (
+                <div className="p-2.5 bg-[#f5fbf7] border border-[#a7f3d0] rounded-xs flex items-center justify-between gap-2 text-[11px] text-[#065f46]">
+                  <span>
+                    Save an extra <strong className="font-mono tabular-nums">{formatPrice(potentialCryptoSavingsCents)}</strong> (5% off) with BTC, ETH, or SOL
+                  </span>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setSelectedPaymentMethod("CRYPTO");
+                      setError("");
+                    }}
+                    className="font-bold underline uppercase tracking-wider shrink-0 cursor-pointer hover:text-neutral-950"
+                  >
+                    Apply →
+                  </button>
+                </div>
+              ) : null}
               <div className="flex justify-between text-neutral-600">
                 <span>Insured Express Shipping (1–2 Business Days)</span>
                 <span className="text-[#047857] font-semibold">FREE</span>
               </div>
               <div className="flex justify-between text-neutral-600">
                 <span>Estimated Sales Tax (8.25%)</span>
-                <span className="font-mono text-neutral-950">{formatPrice(taxCents)}</span>
+                <span className="font-mono text-neutral-950 tabular-nums">{formatPrice(taxCents)}</span>
               </div>
               <div className="pt-4 border-t border-[#dcdcdc] flex justify-between items-baseline">
                 <span className="text-sm font-semibold text-neutral-950">Total</span>
                 <div className="text-right">
-                  <span className="text-xl font-mono font-bold text-neutral-950 block">
+                  <span className="text-xl font-mono font-bold text-neutral-950 block tabular-nums">
                     {formatPrice(totalCents)}
                   </span>
                   {selectedPaymentMethod === "CRYPTO" && (
-                    <span className="text-xs font-mono font-semibold text-[#a3702b] block">
+                    <span className="text-xs font-mono font-semibold text-[#a3702b] block tabular-nums">
                       ≈ {calculatedCryptoAmount} {currentCrypto.symbol}
                     </span>
                   )}
@@ -1756,6 +1793,12 @@ export function CheckoutForm() {
 
             {/* Trust Badges */}
             <div className="pt-4 border-t border-[#dcdcdc] space-y-2 text-[11px] text-neutral-600">
+              <div className="flex items-start gap-2">
+                <span className="text-[#047857] shrink-0">✓</span>
+                <span>
+                  <strong className="text-neutral-900">Pre-Shipment Photo Approval:</strong> high-res photos of your exact serialized piece &amp; box before pickup (instant full refund if unapproved)
+                </span>
+              </div>
               <div className="flex items-center gap-2">
                 <span className="text-[#047857]">✓</span>
                 <span>Guaranteed 24-Hour delivery to any US address</span>

@@ -96,6 +96,9 @@ export function StickyMobileBar({
           <span aria-hidden="true" style={{ color: "#ffffff" }}>→</span>
         </button>
       </div>
+      <p className="text-[10px] text-[#047857] font-medium text-center mt-1.5 max-w-md mx-auto">
+        Pre-Shipment Photo Approval: exact piece &amp; box photos before pickup · Full instant refund if unapproved
+      </p>
     </div>
   );
 }

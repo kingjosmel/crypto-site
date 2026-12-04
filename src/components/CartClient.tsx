@@ -222,22 +222,26 @@ export function CartClient() {
                 <span className="font-mono font-semibold tabular-nums">-{formatPrice(totalSavingsCents)}</span>
               </div>
             )}
+            <div className="flex justify-between text-[#047857] text-xs">
+              <span className="font-medium">Crypto Checkout Perk (Extra 5% Off)</span>
+              <span className="font-mono font-semibold tabular-nums">Save {formatPrice(Math.round(subtotalCents * 0.05))}</span>
+            </div>
             <div className="flex justify-between text-neutral-600 text-xs">
               <span>Insured Express Shipping (1–2 Business Days)</span>
               <span className="text-[#047857] font-semibold">COMPLIMENTARY</span>
             </div>
             <div className="flex justify-between text-neutral-600 text-xs">
               <span>Estimated Sales Tax (8.25%)</span>
-              <span className="font-mono">{formatPrice(taxCents)}</span>
+              <span className="font-mono tabular-nums">{formatPrice(taxCents)}</span>
             </div>
             <div className="pt-4 border-t border-[#dcdcdc] flex justify-between items-baseline">
               <span className="font-semibold text-neutral-950">Estimated Total</span>
-              <span className="font-mono text-2xl font-bold text-neutral-950">{formatPrice(totalCents)}</span>
+              <span className="font-mono text-2xl font-bold text-neutral-950 tabular-nums">{formatPrice(totalCents)}</span>
             </div>
           </div>
 
-          <p className="text-[11px] text-neutral-500 leading-normal mb-5">
-            100% insured US express shipping, signature verification, and 14-day return protection under our{" "}
+          <p className="text-[11px] text-neutral-500 leading-normal mb-4">
+            Select BTC, ETH, or SOL at checkout to apply the automatic extra 5% discount. Covered by 14-day return protection under our{" "}
             <Link href="/buyer-protection" className="underline text-neutral-800">
               Buyer Protection Policy
             </Link>
@@ -246,12 +250,16 @@ export function CartClient() {
 
           <Link
             href="/checkout"
-            className="w-full py-4 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm flex items-center justify-center gap-2 mb-4"
+            className="w-full py-4 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm flex items-center justify-center gap-2 mb-3"
             style={{ color: "#ffffff" }}
           >
             <span style={{ color: "#ffffff" }}>Proceed to Checkout</span>
             <span style={{ color: "#ffffff" }} aria-hidden="true">→</span>
           </Link>
+
+          <div className="p-3 bg-[#f5fbf7] border border-[#a7f3d0] rounded-xs text-[11px] text-neutral-700 leading-relaxed mb-4">
+            <strong className="text-neutral-950">Pre-Shipment Photo Approval:</strong> We send high-res photos of your exact serialized piece &amp; box before courier pickup—full instant refund if you don&apos;t approve.
+          </div>
 
           <div className="pt-4 border-t border-[#f0eee9] text-center space-y-2">
             <span className="text-[10px] uppercase font-bold tracking-wider text-neutral-400 block">
@@ -260,7 +268,7 @@ export function CartClient() {
             <div className="flex items-center justify-center flex-wrap gap-1.5 text-[10px] font-mono text-neutral-600">
               <span className="bg-[#fafafa] px-2 py-0.5 border border-[#e5e5e5] rounded-xs font-semibold">CARD</span>
               <span className="bg-[#fafafa] px-2 py-0.5 border border-[#e5e5e5] rounded-xs font-semibold">PAYPAL</span>
-              <span className="bg-[#fafafa] px-2 py-0.5 border border-[#e5e5e5] rounded-xs font-semibold">CRYPTO</span>
+              <span className="bg-[#f5fbf7] px-2 py-0.5 border border-[#a7f3d0] text-[#047857] rounded-xs font-semibold">CRYPTO · EXTRA 5% OFF</span>
             </div>
           </div>
         </div>

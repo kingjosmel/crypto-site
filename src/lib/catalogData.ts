@@ -1632,6 +1632,8 @@ export type OrderRecord = {
     country: string;
   };
   subtotalCents: number;
+  promoDiscountCents?: number;
+  cryptoDiscountCents?: number;
   shippingCents: number;
   taxCents: number;
   totalCents: number;
@@ -1906,7 +1908,11 @@ export function getLocalProducts(params?: {
   return { items, pagination: { limit, page, nextCursor, hasMore, total: list.length } };
 }
 
-export function calculateQuote(items: { productId: string; qty: number }[], _address: { state: string }) {
+export function calculateQuote(
+  items: { productId: string; qty: number }[],
+  _address: { state: string },
+  options?: { isCrypto?: boolean; promoDiscount?: boolean }
+) {
   void _address;
   const quoteItems: {
     productId: string;
@@ -1933,11 +1939,23 @@ export function calculateQuote(items: { productId: string; qty: number }[], _add
   }
 
   const subtotalCents = quoteItems.reduce((acc, i) => acc + i.lineTotalCents, 0);
+  const promoDiscountCents = options?.promoDiscount ? Math.round(subtotalCents * 0.1) : 0;
+  const cryptoDiscountCents = options?.isCrypto ? Math.round((subtotalCents - promoDiscountCents) * 0.05) : 0;
+  const taxableAmount = Math.max(0, subtotalCents - promoDiscountCents - cryptoDiscountCents);
   const shippingCents = 0;
-  const taxCents = Math.round((subtotalCents * 825) / 10000);
-  const totalCents = subtotalCents + shippingCents + taxCents;
+  const taxCents = Math.round((taxableAmount * 825) / 10000);
+  const totalCents = taxableAmount + shippingCents + taxCents;
 
-  return { currency: "USD" as const, items: quoteItems, subtotalCents, shippingCents, taxCents, totalCents };
+  return {
+    currency: "USD" as const,
+    items: quoteItems,
+    subtotalCents,
+    promoDiscountCents,
+    cryptoDiscountCents,
+    shippingCents,
+    taxCents,
+    totalCents
+  };
 }
 
 export function createOrderRecord(data: {
@@ -1953,10 +1971,16 @@ export function createOrderRecord(data: {
   cryptoAmount?: string;
   escrowAddress?: string;
   refundWallet?: string;
+  discountApplied?: boolean;
   baselineTxIds?: string[];
   userId?: string | null;
 }) {
-  const quote = calculateQuote(data.items, data.shippingAddress);
+  const isCrypto =
+    String(data.paymentMethod || "").toUpperCase().startsWith("CRYPTO") || Boolean(data.cryptoCurrency);
+  const quote = calculateQuote(data.items, data.shippingAddress, {
+    isCrypto,
+    promoDiscount: Boolean(data.discountApplied)
+  });
   const randomSuffix = Math.floor(100000 + Math.random() * 900000);
   const orderNumber = data.orderNumberOverride || `NS-${String(globalStore.orderCounter++).padStart(8, "0")}`;
   const trackingNumber = `TRK-NS-${randomSuffix}-EXP`;
@@ -2017,6 +2041,8 @@ export function createOrderRecord(data: {
     items: quote.items,
     shippingAddress: data.shippingAddress,
     subtotalCents: quote.subtotalCents,
+    promoDiscountCents: quote.promoDiscountCents,
+    cryptoDiscountCents: quote.cryptoDiscountCents,
     shippingCents: quote.shippingCents,
     taxCents: quote.taxCents,
     totalCents: quote.totalCents,
@@ -2049,6 +2075,9 @@ export function createOrderRecord(data: {
     carrier,
     estimatedDelivery,
     accessToken: guestToken,
+    subtotalCents: quote.subtotalCents,
+    promoDiscountCents: quote.promoDiscountCents,
+    cryptoDiscountCents: quote.cryptoDiscountCents,
     totalCents: quote.totalCents,
     email: data.email,
     customerName: data.customerName,
