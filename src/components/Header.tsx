@@ -51,7 +51,7 @@ export function Header() {
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide">
           <span className="hidden sm:inline text-[#ef4444] font-semibold uppercase tracking-wider">Black Friday Live</span>
           <span className="mx-auto sm:mx-0 tracking-wider uppercase font-semibold text-neutral-100">
-            Black Friday Deals Happening Now · 25%–40% Off Sitewide · Free 24h USA Delivery
+            Black Friday Deals Happening Now · 10%–25% Off Sitewide · Free 24h USA Delivery
           </span>
           <Link href="/shop" className="hidden md:inline text-neutral-300 hover:text-white transition-colors shrink-0">
             Shop Deals →

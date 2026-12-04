@@ -48,7 +48,7 @@ export default async function Home() {
               </span>
 
               <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-950 font-normal leading-[1.08] tracking-[-0.03em] mb-6 text-balance">
-                Black Friday: Up to 40% Off Curated Luxury.
+                Black Friday: Up to 25% Off Curated Luxury.
               </h1>
 
               <p className="text-base text-neutral-600 leading-relaxed max-w-lg mb-8">
@@ -74,7 +74,7 @@ export default async function Home() {
               {/* Quiet Micro Trust Markers */}
               <div className="pt-6 border-t border-[#e6e2da] grid grid-cols-3 gap-4 text-left text-xs">
                 <div>
-                  <span className="block font-semibold text-[#b91c1c] uppercase tracking-wider text-[11px]">25%–40% Off Live</span>
+                  <span className="block font-semibold text-[#b91c1c] uppercase tracking-wider text-[11px]">10%–25% Off Live</span>
                   <span className="text-[11px] text-neutral-500">Slashed prices auto-applied</span>
                 </div>
                 <div>

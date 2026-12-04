@@ -8,8 +8,8 @@ import { getCategories, getProducts } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "Black Friday Deals · 25%–40% Off Archive | Northstar / Supply",
-  description: "Black Friday luxury deals happening now: 25% to 40% off authentic designer bags, footwear, and Italian apparel with 24-hour USA delivery.",
+  title: "Black Friday Deals · 10%–25% Off Archive | Northstar / Supply",
+  description: "Black Friday luxury deals happening now: 10% to 25% off authentic designer bags, footwear, and Italian apparel with 24-hour USA delivery.",
 };
 
 async function loadShop(brand?: string, condition?: string) {
@@ -47,7 +47,7 @@ export default async function ShopPage({
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
               <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#b91c1c] block mb-2">
-                Black Friday Event · 25%–40% Off Sitewide
+                Black Friday Event · 10%–25% Off Sitewide
               </span>
               <h1 className="font-serif text-4xl sm:text-5xl text-neutral-950 font-normal tracking-tight mb-3">
                 {brand ? `${brand} · Black Friday Deals` : condition === "NEW" ? "Black Friday: Unworn Archive" : condition === "PRE_OWNED" ? "Black Friday: Pristine Pre-Owned" : condition === "REFURBISHED" ? "Black Friday: Certified Restored" : "Black Friday Archive Sale"}

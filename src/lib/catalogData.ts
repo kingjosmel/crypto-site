@@ -1580,19 +1580,19 @@ const RAW_INITIAL_PRODUCTS: Product[] = [
 
 function applyBlackFridayPricing(product: Product, index: number): Product {
   const rawPrice = product.originalPriceCents ?? product.priceCents;
-  let rate = 0.3;
+  let rate = 0.15;
   if (product.categoryId === "660000000000000000000001") {
-    // Apparel & Outerwear: 35% to 40% off
-    rate = index % 2 === 0 ? 0.35 : 0.4;
+    // Apparel & Outerwear: 20% to 25% off
+    rate = index % 2 === 0 ? 0.2 : 0.25;
   } else if (product.categoryId === "660000000000000000000002") {
-    // Luxury Footwear: 30% to 35% off
-    rate = index % 2 === 0 ? 0.3 : 0.35;
+    // Luxury Footwear: 20% to 25% off
+    rate = index % 2 === 0 ? 0.2 : 0.25;
   } else if (product.categoryId === "660000000000000000000003") {
-    // Designer Bags & Luggage: 25% to 30% off
-    rate = index % 2 === 0 ? 0.3 : 0.25;
+    // Designer Bags & Luggage: 10% to 15% off
+    rate = index % 2 === 0 ? 0.15 : 0.1;
   } else {
-    // Small Leather Goods & Accessories: 25% to 35% off
-    rate = index % 3 === 0 ? 0.35 : index % 2 === 0 ? 0.3 : 0.25;
+    // Small Leather Goods & Accessories: 10% to 15% off
+    rate = index % 2 === 0 ? 0.15 : 0.1;
   }
   const discountedRaw = rawPrice * (1 - rate);
   const salePriceCents = Math.max(500, Math.round(discountedRaw / 500) * 500);
@@ -1823,8 +1823,8 @@ class Store {
   orderCounter = 3;
 }
 
-const globalStore = (globalThis as unknown as { __northstarStoreBF2026?: Store }).__northstarStoreBF2026 ?? new Store();
-(globalThis as unknown as { __northstarStoreBF2026?: Store }).__northstarStoreBF2026 = globalStore;
+const globalStore = (globalThis as unknown as { __northstarStoreBF2026_v2?: Store }).__northstarStoreBF2026_v2 ?? new Store();
+(globalThis as unknown as { __northstarStoreBF2026_v2?: Store }).__northstarStoreBF2026_v2 = globalStore;
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || process.env.NEXTAUTH_SECRET || "abcdefgh12345678");
 

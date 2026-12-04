@@ -17,13 +17,13 @@ const serif = Playfair_Display({
 export const metadata: Metadata = {
   metadataBase: new URL("https://shopnorthstar.store"),
   title: {
-    default: "Northstar | Black Friday Luxury Deals · Up to 40% Off · 24-Hour USA Delivery",
+    default: "Northstar | Black Friday Luxury Deals · Up to 25% Off · 24-Hour USA Delivery",
     template: "%s | Northstar",
   },
-  description: "Black Friday deals happening now: 25%–40% off authenticated designer bags, apparel, and luxury footwear with guaranteed 24-hour USA delivery.",
+  description: "Black Friday deals happening now: 10%–25% off authenticated designer bags, apparel, and luxury footwear with guaranteed 24-hour USA delivery.",
   openGraph: {
-    title: "Northstar | Black Friday Luxury Deals · Up to 40% Off · 24-Hour USA Delivery",
-    description: "Black Friday deals happening now: 25%–40% off authenticated designer bags, apparel, and luxury footwear with guaranteed 24-hour USA delivery.",
+    title: "Northstar | Black Friday Luxury Deals · Up to 25% Off · 24-Hour USA Delivery",
+    description: "Black Friday deals happening now: 10%–25% off authenticated designer bags, apparel, and luxury footwear with guaranteed 24-hour USA delivery.",
     url: "https://shopnorthstar.store",
     siteName: "Northstar",
     locale: "en_US",
@@ -31,8 +31,8 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Northstar | Black Friday Luxury Deals · Up to 40% Off · 24-Hour USA Delivery",
-    description: "Black Friday deals happening now: 25%–40% off authenticated designer bags, apparel, and luxury footwear with guaranteed 24-hour USA delivery.",
+    title: "Northstar | Black Friday Luxury Deals · Up to 25% Off · 24-Hour USA Delivery",
+    description: "Black Friday deals happening now: 10%–25% off authenticated designer bags, apparel, and luxury footwear with guaranteed 24-hour USA delivery.",
   },
   alternates: { canonical: "/" },
 };
