@@ -3,7 +3,18 @@ import Link from "next/link";
 import { CatalogError } from "@/components/CatalogStates";
 import { HomeFeaturedShowcase } from "@/components/HomeFeaturedShowcase";
 import { SiteShell } from "@/components/SiteShell";
-import { getCategories, getProducts, LUXURY_BRANDS } from "@/lib/api";
+import { formatPrice, getCategories, getProducts, LUXURY_BRANDS } from "@/lib/api";
+
+const BLACK_FRIDAY_SOLD_META: { slug: string; city: string; timing: string }[] = [
+  { slug: "goyard-saint-louis-pm-tote", city: "New York, NY", timing: "Sold 2h ago" },
+  { slug: "celine-triomphe-medium-shoulder-bag", city: "Beverly Hills, CA", timing: "Sold 3h ago" },
+  { slug: "bottega-veneta-padded-cassette-bag", city: "San Francisco, CA", timing: "Sold 5h ago" },
+  { slug: "saint-laurent-le-5-a-7-leather-shoulder-bag", city: "Miami, FL", timing: "Sold 6h ago" },
+  { slug: "monogram-trainer", city: "Chicago, IL", timing: "Sold 8h ago" },
+  { slug: "prada-monolith-brushed-leather-loafers", city: "Seattle, WA", timing: "Sold 9h ago" },
+  { slug: "dior-homme-oblique-tailored-wool-overcoat", city: "Boston, MA", timing: "Sold 11h ago" },
+  { slug: "saint-laurent-classic-biker-leather-jacket", city: "Dallas, TX", timing: "Sold 14h ago" },
+];
 
 export const dynamic = "force-dynamic";
 
@@ -19,6 +30,10 @@ export default async function Home() {
   const result = await loadHome();
   if (!result) return <SiteShell><CatalogError /></SiteShell>;
   const [{ items: products }, { items: categories }] = result;
+  const soldBlackFridayItems = BLACK_FRIDAY_SOLD_META.map((meta) => {
+    const product = products.find((p) => p.slug === meta.slug);
+    return product ? { product, ...meta } : null;
+  }).filter((entry): entry is NonNullable<typeof entry> => entry !== null);
 
   return (
     <SiteShell>
@@ -285,8 +300,128 @@ export default async function Home() {
         </div>
       </section>
 
+      {/* 5B. Sold Pieces in This Black Friday Sale */}
+      {soldBlackFridayItems.length > 0 && (
+        <section className="py-20 bg-[#fafafa] border-b border-[#e5e5e5]">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12 gap-4">
+              <div>
+                <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#b91c1c] block mb-2">
+                  Black Friday Archive · Claimed Pieces
+                </span>
+                <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight">
+                  Sold During Black Friday Sales
+                </h2>
+              </div>
+              <p className="text-xs text-neutral-600 max-w-sm leading-relaxed">
+                Recent luxury pieces claimed at Black Friday markdowns and dispatched to buyers across the USA.
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+              {soldBlackFridayItems.map(({ product, city, timing }) => {
+                const primaryImage = product.images[0];
+                const discountPct =
+                  product.discountPercent ||
+                  (product.originalPriceCents && product.originalPriceCents > product.priceCents
+                    ? Math.round(((product.originalPriceCents - product.priceCents) / product.originalPriceCents) * 100)
+                    : 0);
+
+                return (
+                  <article
+                    key={product._id}
+                    className="group bg-white border border-[#e5e5e5] hover:border-[#b5b5b5] rounded-xs overflow-hidden flex flex-col transition-all duration-300 shadow-2xs"
+                  >
+                    <Link
+                      href={`/product/${product.slug}`}
+                      className="relative aspect-4/5 w-full bg-white overflow-hidden block"
+                      aria-label={`View sold record for ${product.name}`}
+                    >
+                      {primaryImage ? (
+                        <Image
+                          src={primaryImage.url}
+                          alt={primaryImage.alt || product.name}
+                          fill
+                          sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 300px"
+                          quality={95}
+                          className="object-cover grayscale-20 opacity-92 group-hover:grayscale-0 group-hover:opacity-100 group-hover:scale-103 transition-all duration-500"
+                          referrerPolicy="no-referrer"
+                        />
+                      ) : (
+                        <div className="w-full h-full flex items-center justify-center text-xs text-neutral-400">
+                          Archive Photo
+                        </div>
+                      )}
+
+                      <div className="absolute top-3 left-3 z-10 pointer-events-none">
+                        <span
+                          className="text-[10px] font-mono tracking-wider uppercase bg-neutral-950/90 text-white px-2.5 py-1 rounded-xs font-bold shadow-2xs"
+                          style={{ color: "#ffffff" }}
+                        >
+                          Sold · Black Friday
+                        </span>
+                      </div>
+
+                      {discountPct > 0 && (
+                        <div className="absolute top-3 right-3 z-10 pointer-events-none">
+                          <span
+                            className="text-[10px] font-mono tracking-wider uppercase bg-[#b91c1c] text-white px-2 py-1 rounded-xs font-bold tabular-nums shadow-2xs"
+                            style={{ color: "#ffffff" }}
+                          >
+                            -{discountPct}%
+                          </span>
+                        </div>
+                      )}
+                    </Link>
+
+                    <div className="p-4 flex flex-col flex-1 justify-between gap-3 bg-white">
+                      <div>
+                        <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-neutral-500 block mb-1">
+                          {product.brand}
+                        </span>
+                        <h3 className="text-[14px] font-medium text-neutral-950 leading-snug line-clamp-1">
+                          <Link href={`/product/${product.slug}`} className="hover:underline">
+                            {product.name}
+                          </Link>
+                        </h3>
+                        <div className="flex items-baseline gap-2 mt-2">
+                          <span className="font-mono text-sm font-bold text-[#b91c1c] tabular-nums">
+                            {formatPrice(product.priceCents)}
+                          </span>
+                          {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+                            <span className="font-mono text-xs text-neutral-400 line-through tabular-nums">
+                              {formatPrice(product.originalPriceCents)}
+                            </span>
+                          )}
+                        </div>
+                      </div>
+
+                      <div className="pt-2.5 border-t border-[#efefef] flex items-center justify-between text-[11px] font-mono">
+                        <span className="text-neutral-600 truncate">{city}</span>
+                        <span className="text-[#047857] font-semibold shrink-0">{timing}</span>
+                      </div>
+                    </div>
+                  </article>
+                );
+              })}
+            </div>
+
+            <div className="mt-10 text-center">
+              <Link
+                href="/shop"
+                className="inline-flex items-center gap-2 px-7 py-3.5 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors rounded-xs shadow-xs"
+                style={{ color: "#ffffff" }}
+              >
+                <span style={{ color: "#ffffff" }}>Shop Remaining Black Friday Stock</span>
+                <span aria-hidden="true" style={{ color: "#ffffff" }}>→</span>
+              </Link>
+            </div>
+          </div>
+        </section>
+      )}
+
       {/* 6. Step-by-Step Ordering & 24h Delivery Guide */}
-      <section className="py-16 sm:py-20 bg-[#fafafa] border-b border-[#e5e5e5]">
+      <section className="py-16 sm:py-20 bg-white border-b border-[#e5e5e5]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center max-w-2xl mx-auto mb-12">
             <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#a3702b] block mb-2">
