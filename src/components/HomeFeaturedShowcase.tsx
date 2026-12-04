@@ -33,11 +33,11 @@ export function HomeFeaturedShowcase({
         {/* Section Header */}
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 md:mb-10 gap-5">
           <div>
-            <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#6b6b6b] block mb-2">
-              Current Allocation
+            <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#b91c1c] block mb-2">
+              Black Friday Allocation · Prices Slashed
             </span>
             <h2 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal tracking-tight">
-              Featured Pieces
+              Black Friday Deals
             </h2>
           </div>
 
@@ -99,7 +99,7 @@ export function HomeFeaturedShowcase({
             className="inline-flex items-center gap-2 px-8 py-4 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-colors shadow-sm rounded-xs"
             style={{ color: "#ffffff" }}
           >
-            <span style={{ color: "#ffffff" }}>Explore Complete Archive</span>
+            <span style={{ color: "#ffffff" }}>Shop All Black Friday Deals</span>
             <span aria-hidden="true" style={{ color: "#ffffff" }}>→</span>
           </Link>
         </div>

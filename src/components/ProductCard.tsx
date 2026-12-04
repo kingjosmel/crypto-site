@@ -25,6 +25,7 @@ export function ProductCard({ product }: { product: Product }) {
         slug: product.slug,
         name: formattedName,
         priceCents: product.priceCents,
+        originalPriceCents: product.originalPriceCents,
         imageUrl: image?.url,
         size: defaultSize,
       });
@@ -69,6 +70,18 @@ export function ProductCard({ product }: { product: Product }) {
             {conditionLabel(product.condition)}
           </span>
         </div>
+
+        {/* Black Friday Discount Tag */}
+        {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+          <div className="absolute top-3 right-3 z-10 pointer-events-none">
+            <span
+              className="text-[10px] font-mono tracking-wider uppercase bg-[#b91c1c] text-white px-2 py-0.5 rounded-xs font-bold shadow-2xs tabular-nums"
+              style={{ color: "#ffffff" }}
+            >
+              -{product.discountPercent || Math.round(((product.originalPriceCents - product.priceCents) / product.originalPriceCents) * 100)}%
+            </span>
+          </div>
+        )}
 
         {/* Quick Add Hover Overlay Button (Adds to bag without leaving or opening drawer) */}
         <div
@@ -122,10 +135,22 @@ export function ProductCard({ product }: { product: Product }) {
           </p>
         </div>
 
-        <div className="flex items-center justify-between pt-2.5 border-t border-[#e2e2e2]">
-          <span className="font-mono text-sm font-semibold text-neutral-950">
-            {formatPrice(product.priceCents)}
-          </span>
+        <div className="flex items-center justify-between gap-2 pt-2.5 border-t border-[#e2e2e2]">
+          <div className="flex items-baseline gap-2 min-w-0">
+            <span className="font-mono text-sm font-bold text-[#b91c1c] tabular-nums">
+              {formatPrice(product.priceCents)}
+            </span>
+            {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+              <span className="font-mono text-xs text-neutral-400 line-through tabular-nums">
+                {formatPrice(product.originalPriceCents)}
+              </span>
+            )}
+          </div>
+          {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+            <span className="text-[10px] font-mono font-semibold uppercase tracking-wider text-neutral-600 shrink-0 tabular-nums">
+              Save {formatPrice(product.originalPriceCents - product.priceCents).replace(".00", "")}
+            </span>
+          )}
         </div>
       </div>
     </article>

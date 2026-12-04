@@ -8,8 +8,8 @@ import { getCategories, getProducts } from "@/lib/api";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = {
-  title: "The Archive Collection | Northstar / Supply",
-  description: "Authentic designer bags, luxury footwear, and premium Italian apparel with 24-hour USA delivery.",
+  title: "Black Friday Deals · 25%–40% Off Archive | Northstar / Supply",
+  description: "Black Friday luxury deals happening now: 25% to 40% off authentic designer bags, footwear, and Italian apparel with 24-hour USA delivery.",
 };
 
 async function loadShop(brand?: string, condition?: string) {
@@ -46,16 +46,16 @@ export default async function ShopPage({
         <div className="mb-10 pb-8 border-b border-[#dcdcdc]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#a3702b] block mb-2">
-                Curated Vault Inventory
+              <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#b91c1c] block mb-2">
+                Black Friday Event · 25%–40% Off Sitewide
               </span>
               <h1 className="font-serif text-4xl sm:text-5xl text-neutral-950 font-normal tracking-tight mb-3">
-                {brand ? `${brand} Collection` : condition === "NEW" ? "Unworn Archive (Box & Papers)" : condition === "PRE_OWNED" ? "Pristine Pre-Owned (9.5/10)" : condition === "REFURBISHED" ? "Certified Restored / Overhauled" : "The Complete Archive"}
+                {brand ? `${brand} · Black Friday Deals` : condition === "NEW" ? "Black Friday: Unworn Archive" : condition === "PRE_OWNED" ? "Black Friday: Pristine Pre-Owned" : condition === "REFURBISHED" ? "Black Friday: Certified Restored" : "Black Friday Archive Sale"}
               </h1>
               <p className="text-sm text-neutral-600 max-w-xl leading-relaxed">
                 {brand
-                  ? `Authenticated archive acquisitions from ${brand}, including original provenance, dust covers, and factory paperwork.`
-                  : "Authentic designer bags from Goyard, Prada, and Celine alongside luxury footwear from Louis Vuitton and tailored Italian garments."}
+                  ? `Slashed Black Friday pricing on authenticated pieces from ${brand}, including original provenance, dust covers, and factory paperwork.`
+                  : "Black Friday markdowns applied automatically across authentic designer bags from Goyard, Prada, and Celine alongside luxury footwear and tailored Italian garments."}
               </p>
               <div className="mt-4 flex items-center gap-3 text-xs text-neutral-500 font-mono">
                 <span>Showing {totalCount} {totalCount === 1 ? "Piece" : "Pieces"}</span>

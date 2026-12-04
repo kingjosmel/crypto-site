@@ -248,14 +248,17 @@ export default function AboutPage() {
             </div>
 
             <div className="bg-white border border-[#dcdcdc] rounded-xs overflow-hidden">
-              <div className="relative aspect-4/3 w-full">
-                <Image
-                  src="/images/customer_unboxing_lemon8.webp"
-                  alt="Christian Dior boutique box and care documentation check"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 300px"
-                  className="object-cover object-top"
-                  referrerPolicy="no-referrer"
+              <div className="relative aspect-4/3 w-full bg-neutral-950 overflow-hidden">
+                <video
+                  src="/assets/aistudio/From_Klickpin_com_Need_fresh_inspiration_Style_these_simple_study_7d637375.mp4"
+                  aria-label="Goyard boutique boxes, yellow dust bags, and protective packaging check"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="p-4">
@@ -264,7 +267,7 @@ export default function AboutPage() {
                 </span>
                 <strong className="text-xs text-neutral-950 block">Double-Boxed Transit Protection</strong>
                 <p className="text-xs text-neutral-600 mt-1">
-                  Unmarked outer shipping carton with tamper-evident seal to protect luxury presentation boxes.
+                  Original Maison presentation boxes, yellow dust bags, and protective wraps sealed inside an unmarked outer carton.
                 </p>
               </div>
             </div>

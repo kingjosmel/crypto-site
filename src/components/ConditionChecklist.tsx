@@ -15,7 +15,15 @@ const CHECKLIST_ITEMS = [
   { id: 10, title: "Original Packaging & Provenance", detail: "Includes original designer box, dust bag, tissue, and authenticity certificates." },
 ];
 
-export function ConditionChecklist({ brand, sku }: { brand: string; sku: string }) {
+export function ConditionChecklist({
+  brand,
+  sku,
+  serialNumber
+}: {
+  brand: string;
+  sku: string;
+  serialNumber?: string;
+}) {
   const [isOpen, setIsOpen] = useState(false);
 
   return (
@@ -36,6 +44,7 @@ export function ConditionChecklist({ brand, sku }: { brand: string; sku: string 
             </h3>
             <span className="text-[11px] text-neutral-500 font-mono">
               All 10 points passed verification · SKU: {sku}
+              {serialNumber ? ` · Serial: ${serialNumber}` : ""}
             </span>
           </div>
         </div>
@@ -59,7 +68,9 @@ export function ConditionChecklist({ brand, sku }: { brand: string; sku: string 
                     {item.id}. {item.title}
                   </strong>
                   <span className="text-[11px] text-neutral-500 leading-tight block mt-0.5">
-                    {item.detail}
+                    {item.id === 4 && serialNumber
+                      ? `Audited against historical house registries. Verified serial stamp: ${serialNumber}.`
+                      : item.detail}
                   </span>
                 </div>
               </div>

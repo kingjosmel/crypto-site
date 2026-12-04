@@ -59,6 +59,7 @@ export function StickyMobileBuyBar({ product, triggerId = "main-purchase-cta" }:
         slug: product.slug,
         name: product.name,
         priceCents: product.priceCents,
+        originalPriceCents: product.originalPriceCents,
         imageUrl: product.images[0]?.url,
       });
     } catch (err) {
@@ -99,9 +100,14 @@ export function StickyMobileBuyBar({ product, triggerId = "main-purchase-cta" }:
               {product.brand}
             </span>
             <div className="flex items-baseline gap-1.5">
-              <span className="font-mono text-sm font-bold text-neutral-950">
+              <span className="font-mono text-sm font-bold text-[#b91c1c] tabular-nums">
                 {formatPrice(product.priceCents)}
               </span>
+              {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+                <span className="font-mono text-xs text-neutral-400 line-through tabular-nums">
+                  {formatPrice(product.originalPriceCents)}
+                </span>
+              )}
               <span className="text-[10px] text-neutral-400 font-mono hidden sm:inline">
                 USD
               </span>

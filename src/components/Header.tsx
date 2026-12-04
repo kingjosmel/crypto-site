@@ -46,15 +46,15 @@ export function Header() {
 
   return (
     <header className="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-[#e5e5e5] transition-all">
-      {/* 1. Clean Minimal Announcement Bar */}
-      <div className="bg-[#0f0f0f] text-[#f5f5f5] text-xs py-2 px-4 border-b border-neutral-800">
+      {/* 1. Clean Minimal Black Friday Announcement Bar */}
+      <div className="bg-[#0a0a0a] text-[#f5f5f5] text-xs py-2 px-4 border-b border-neutral-800">
         <div className="max-w-7xl mx-auto flex items-center justify-between text-[11px] font-medium tracking-wide">
-          <span className="hidden sm:inline text-neutral-400">Guaranteed 24-Hour USA Delivery</span>
-          <span className="mx-auto sm:mx-0 tracking-wider uppercase font-semibold text-neutral-200">
-            Free Express Shipping Across All 50 States · Signature-Verified Delivery
+          <span className="hidden sm:inline text-[#ef4444] font-semibold uppercase tracking-wider">Black Friday Live</span>
+          <span className="mx-auto sm:mx-0 tracking-wider uppercase font-semibold text-neutral-100">
+            Black Friday Deals Happening Now · 25%–40% Off Sitewide · Free 24h USA Delivery
           </span>
-          <Link href="/track" className="hidden md:inline text-neutral-400 hover:text-white transition-colors shrink-0">
-            Track Order →
+          <Link href="/shop" className="hidden md:inline text-neutral-300 hover:text-white transition-colors shrink-0">
+            Shop Deals →
           </Link>
         </div>
       </div>
@@ -221,12 +221,12 @@ export function Footer() {
         {/* Newsletter Bar */}
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 pb-12 border-b border-[#262626] items-center">
           <div>
-            <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#d4af37]">Stay Connected</span>
+            <span className="text-[10px] uppercase font-bold tracking-[0.2em] text-[#ef4444]">Black Friday Archive Event</span>
             <h3 className="font-serif text-2xl sm:text-3xl text-white font-normal mt-1.5 tracking-tight">
-              Curated releases and new additions.
+              First access to private markdown drops.
             </h3>
             <p className="text-xs text-[#8c8c8c] mt-1.5 max-w-md leading-relaxed">
-              Receive updates when rare designer bags, luxury footwear, and seasonal garments are added to the collection.
+              Get notified on additional Black Friday restocks and seasonal markdowns across designer bags, luxury footwear, and outerwear.
             </p>
           </div>
           <div>

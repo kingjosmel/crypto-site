@@ -28,47 +28,47 @@ export default async function Home() {
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
             {/* Left Copy Column */}
             <div className="lg:col-span-6 flex flex-col justify-center">
-              <span className="text-[11px] uppercase font-bold tracking-[0.25em] text-[#6b6b6b] block mb-3">
-                Curated Luxury Archive · 2026 Collection
+              <span className="text-[11px] uppercase font-bold tracking-[0.22em] text-[#b91c1c] block mb-3">
+                Black Friday Event · Happening Now
               </span>
 
-              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-950 font-normal leading-[1.08] tracking-[-0.03em] mb-6">
-                Modern Luxury, Delivered in 24 Hours.
+              <h1 className="font-serif text-4xl sm:text-5xl lg:text-6xl text-neutral-950 font-normal leading-[1.08] tracking-[-0.03em] mb-6 text-balance">
+                Black Friday: Up to 40% Off Curated Luxury.
               </h1>
 
               <p className="text-base text-neutral-600 leading-relaxed max-w-lg mb-8">
-                An edited collection of authentic Goyard bags, Prada accessories, Celine leather goods, and fine Italian garments. Guaranteed 24-hour express delivery anywhere in the USA with seamless checkout.
+                Rare Black Friday markdowns applied automatically across authentic Goyard bags, Prada accessories, Celine leather goods, luxury footwear, and Italian outerwear. In stock with guaranteed 24-hour USA delivery.
               </p>
 
               <div className="flex flex-wrap items-center gap-4 mb-10">
                 <Link
                   href="/shop"
-                  className="px-8 py-4 bg-neutral-950 hover:bg-neutral-800 text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-sm rounded-xs"
+                  className="px-8 py-4 bg-[#b91c1c] hover:bg-[#991b1b] text-white text-xs font-semibold uppercase tracking-[0.14em] transition-all shadow-sm rounded-xs"
                   style={{ color: "#ffffff" }}
                 >
-                  <span style={{ color: "#ffffff" }}>Shop The Collection</span>
+                  <span style={{ color: "#ffffff" }}>Shop Black Friday Deals</span>
                 </Link>
                 <Link
                   href="/category/designer-bags"
                   className="px-7 py-4 bg-white hover:bg-neutral-100 text-neutral-900 border border-[#cccccc] text-xs font-semibold uppercase tracking-[0.14em] transition-all rounded-xs"
                 >
-                  Explore Bags
+                  Explore Bag Markdowns
                 </Link>
               </div>
 
               {/* Quiet Micro Trust Markers */}
               <div className="pt-6 border-t border-[#e6e2da] grid grid-cols-3 gap-4 text-left text-xs">
                 <div>
+                  <span className="block font-semibold text-[#b91c1c] uppercase tracking-wider text-[11px]">25%–40% Off Live</span>
+                  <span className="text-[11px] text-neutral-500">Slashed prices auto-applied</span>
+                </div>
+                <div>
                   <span className="block font-semibold text-neutral-900 uppercase tracking-wider text-[11px]">24h USA Delivery</span>
                   <span className="text-[11px] text-neutral-500">All 50 states</span>
                 </div>
                 <div>
                   <span className="block font-semibold text-neutral-900 uppercase tracking-wider text-[11px]">100% Authentic</span>
-                  <span className="text-[11px] text-neutral-500">Verified & certified</span>
-                </div>
-                <div>
-                  <span className="block font-semibold text-neutral-900 uppercase tracking-wider text-[11px]">Flexible Checkout</span>
-                  <span className="text-[11px] text-neutral-500">Card · PayPal · Crypto</span>
+                  <span className="text-[11px] text-neutral-500">Verified &amp; certified</span>
                 </div>
               </div>
             </div>
@@ -205,7 +205,7 @@ export default async function Home() {
               </h2>
             </div>
             <p className="text-xs text-neutral-500 max-w-sm">
-              Real unboxing photos shared by clients across the United States who received guaranteed 24-hour delivery.
+              Real unboxing photos and videos shared by clients across the United States who received guaranteed 24-hour delivery.
             </p>
           </div>
 
@@ -234,14 +234,17 @@ export default async function Home() {
             </div>
 
             <div className="bg-white border border-[#e5e5e5] rounded-xs overflow-hidden group">
-              <div className="relative aspect-4/3 w-full overflow-hidden bg-neutral-100">
-                <Image
-                  src="/images/customer_unboxing_lemon8.webp"
-                  alt="Customer unboxing Christian Dior ribbon-tied boutique box and gift envelope"
-                  fill
-                  sizes="(max-width: 640px) 100vw, 400px"
-                  className="object-cover object-top transition-transform duration-500 group-hover:scale-103"
-                  referrerPolicy="no-referrer"
+              <div className="relative aspect-4/3 w-full overflow-hidden bg-neutral-950">
+                <video
+                  src="/assets/aistudio/From_Klickpin_com_Need_fresh_inspiration_Style_these_simple_study_7d637375.mp4"
+                  aria-label="Customer unboxing Goyard green presentation boxes, yellow dust bags, and Goyardine bags"
+                  controls
+                  autoPlay
+                  muted
+                  loop
+                  playsInline
+                  preload="auto"
+                  className="w-full h-full object-cover"
                 />
               </div>
               <div className="p-4">
@@ -249,9 +252,9 @@ export default async function Home() {
                   <span>Miami, FL</span>
                   <span className="text-[#047857] font-semibold">Delivered in 19h</span>
                 </div>
-                <strong className="text-xs text-neutral-950 block">Dior Saddle Leather Bag</strong>
+                <strong className="text-xs text-neutral-950 block">Goyard Goyardine Archive Set</strong>
                 <p className="text-xs text-neutral-600 mt-2 italic leading-relaxed">
-                  &ldquo;Immaculate condition with full Dior boutique gift box, white ribbon, and card sleeve. 10/10 presentation.&rdquo;
+                  &ldquo;Arrived in the green Maison Goyard boxes with yellow signature dust bags, protective sleeves, and care booklets intact.&rdquo;
                 </p>
               </div>
             </div>

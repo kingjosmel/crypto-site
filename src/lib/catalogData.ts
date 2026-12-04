@@ -11,6 +11,8 @@ export type Product = {
   categoryId: string;
   condition: "NEW" | "REFURBISHED" | "PRE_OWNED";
   priceCents: number;
+  originalPriceCents?: number;
+  discountPercent?: number;
   currency: "USD";
   sku: string;
   status: "ACTIVE" | "DRAFT" | "ARCHIVED";
@@ -33,7 +35,7 @@ export const INITIAL_CATEGORIES: Category[] = [
   { _id: "660000000000000000000004", name: "Small Leather Goods & Belts", slug: "belts-wallets-accessories", description: "Designer cardholders, wallets, belts, and luxury leather accessories." }
 ];
 
-export const INITIAL_PRODUCTS: Product[] = [
+const RAW_INITIAL_PRODUCTS: Product[] = [
   {
     _id: "660000000000000000000101",
     name: "Silk Twill Evening Shirt",
@@ -1576,6 +1578,37 @@ export const INITIAL_PRODUCTS: Product[] = [
   }
 ];
 
+function applyBlackFridayPricing(product: Product, index: number): Product {
+  const rawPrice = product.originalPriceCents ?? product.priceCents;
+  let rate = 0.3;
+  if (product.categoryId === "660000000000000000000001") {
+    // Apparel & Outerwear: 35% to 40% off
+    rate = index % 2 === 0 ? 0.35 : 0.4;
+  } else if (product.categoryId === "660000000000000000000002") {
+    // Luxury Footwear: 30% to 35% off
+    rate = index % 2 === 0 ? 0.3 : 0.35;
+  } else if (product.categoryId === "660000000000000000000003") {
+    // Designer Bags & Luggage: 25% to 30% off
+    rate = index % 2 === 0 ? 0.3 : 0.25;
+  } else {
+    // Small Leather Goods & Accessories: 25% to 35% off
+    rate = index % 3 === 0 ? 0.35 : index % 2 === 0 ? 0.3 : 0.25;
+  }
+  const discountedRaw = rawPrice * (1 - rate);
+  const salePriceCents = Math.max(500, Math.round(discountedRaw / 500) * 500);
+  const discountPercent = Math.round(((rawPrice - salePriceCents) / rawPrice) * 100);
+  return {
+    ...product,
+    originalPriceCents: rawPrice,
+    priceCents: salePriceCents,
+    discountPercent,
+  };
+}
+
+export const INITIAL_PRODUCTS: Product[] = RAW_INITIAL_PRODUCTS.map((p, idx) =>
+  applyBlackFridayPricing(p, idx)
+);
+
 export type OrderRecord = {
   _id: string;
   orderNumber: string;
@@ -1790,8 +1823,8 @@ class Store {
   orderCounter = 3;
 }
 
-const globalStore = (globalThis as unknown as { __northstarStore?: Store }).__northstarStore ?? new Store();
-(globalThis as unknown as { __northstarStore?: Store }).__northstarStore = globalStore;
+const globalStore = (globalThis as unknown as { __northstarStoreBF2026?: Store }).__northstarStoreBF2026 ?? new Store();
+(globalThis as unknown as { __northstarStoreBF2026?: Store }).__northstarStoreBF2026 = globalStore;
 
 const JWT_SECRET = new TextEncoder().encode(process.env.JWT_SECRET || process.env.NEXTAUTH_SECRET || "abcdefgh12345678");
 

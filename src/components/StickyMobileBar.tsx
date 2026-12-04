@@ -8,6 +8,7 @@ import { useRouter } from "next/navigation";
 interface StickyMobileBarProps {
   productName: string;
   priceCents: number;
+  originalPriceCents?: number;
   productId: string;
   slug: string;
   imageUrl?: string;
@@ -17,6 +18,7 @@ interface StickyMobileBarProps {
 export function StickyMobileBar({
   productName,
   priceCents,
+  originalPriceCents,
   productId,
   slug,
   imageUrl,
@@ -51,6 +53,7 @@ export function StickyMobileBar({
         slug,
         name: productName,
         priceCents,
+        originalPriceCents,
         imageUrl,
       });
     } catch (e) {
@@ -72,9 +75,14 @@ export function StickyMobileBar({
             <span className="text-xs font-semibold text-neutral-950 truncate block">
               {productName}
             </span>
-            <span className="text-xs font-mono font-bold text-neutral-900 shrink-0">
+            <span className="text-xs font-mono font-bold text-[#b91c1c] shrink-0 tabular-nums">
               {formatPrice(priceCents)}
             </span>
+            {originalPriceCents && originalPriceCents > priceCents && (
+              <span className="text-[11px] font-mono text-neutral-400 line-through shrink-0 tabular-nums">
+                {formatPrice(originalPriceCents)}
+              </span>
+            )}
           </div>
         </div>
 

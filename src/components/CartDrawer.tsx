@@ -44,6 +44,14 @@ export function CartDrawer() {
 
   const totalCount = cart.reduce((acc, item) => acc + item.qty, 0);
   const subtotalCents = cart.reduce((acc, item) => acc + item.priceCents * item.qty, 0);
+  const totalSavingsCents = cart.reduce(
+    (acc, item) =>
+      acc +
+      (item.originalPriceCents && item.originalPriceCents > item.priceCents
+        ? (item.originalPriceCents - item.priceCents) * item.qty
+        : 0),
+    0
+  );
 
   const updateQuantity = (productId: string, newQty: number, size?: string) => {
     if (newQty <= 0) {
@@ -169,9 +177,14 @@ export function CartDrawer() {
                             Size: {item.size}
                           </span>
                         )}
-                        <span className="text-xs text-neutral-500 font-mono">
+                        <span className="text-xs font-semibold text-[#b91c1c] font-mono tabular-nums">
                           {formatPrice(item.priceCents)}
                         </span>
+                        {item.originalPriceCents && item.originalPriceCents > item.priceCents && (
+                          <span className="text-[11px] text-neutral-400 line-through font-mono tabular-nums">
+                            {formatPrice(item.originalPriceCents)}
+                          </span>
+                        )}
                       </div>
                     </div>
 
@@ -219,10 +232,16 @@ export function CartDrawer() {
             <div className="border-t border-[#e5e5e5] px-6 py-5 bg-white">
               <div className="flex justify-between items-center mb-1 text-sm">
                 <span className="text-neutral-600">Subtotal</span>
-                <span className="font-semibold text-neutral-900 font-mono text-base">
+                <span className="font-semibold text-neutral-900 font-mono text-base tabular-nums">
                   {formatPrice(subtotalCents)}
                 </span>
               </div>
+              {totalSavingsCents > 0 && (
+                <div className="flex justify-between items-center mb-1 text-xs text-[#b91c1c]">
+                  <span className="font-medium">Black Friday Savings</span>
+                  <span className="font-mono font-semibold tabular-nums">-{formatPrice(totalSavingsCents)}</span>
+                </div>
+              )}
               <div className="flex justify-between items-center mb-3 text-xs text-neutral-500">
                 <span>Guaranteed 24-Hour US Handover</span>
                 <span className="text-[#047857] font-semibold">Complimentary ($0.00)</span>

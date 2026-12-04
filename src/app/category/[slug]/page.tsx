@@ -86,14 +86,14 @@ export default async function CategoryPage({
         <div className="mb-10 pb-8 border-b border-[#dcdcdc]">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7">
-              <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#a3702b] block mb-2">
-                Department Archive
+              <span className="text-[11px] uppercase font-bold tracking-[0.2em] text-[#b91c1c] block mb-2">
+                Black Friday Event · Slashed Pricing
               </span>
               <h1 className="font-serif text-4xl sm:text-5xl text-neutral-950 font-normal tracking-tight mb-3">
                 {result.category.name}
               </h1>
               <p className="text-sm text-neutral-600 max-w-xl leading-relaxed">
-                {result.category.description}
+                {result.category.description} Black Friday discounts are automatically reflected below.
               </p>
               <div className="mt-4 flex items-center gap-3 text-xs text-neutral-500 font-mono">
                 <span>{totalCount} {totalCount === 1 ? "Acquisition" : "Acquisitions"} Available</span>

@@ -70,6 +70,14 @@ export function CartClient() {
   }
 
   const subtotalCents = items.reduce((total, item) => total + item.priceCents * item.qty, 0);
+  const totalSavingsCents = items.reduce(
+    (total, item) =>
+      total +
+      (item.originalPriceCents && item.originalPriceCents > item.priceCents
+        ? (item.originalPriceCents - item.priceCents) * item.qty
+        : 0),
+    0
+  );
   const taxCents = Math.round((subtotalCents * 825) / 10000);
   const totalCents = subtotalCents + taxCents;
 
@@ -129,8 +137,11 @@ export function CartClient() {
                         Size: {item.size}
                       </span>
                     )}
-                    <p className="text-xs text-neutral-500 font-mono mt-1">
-                      {formatPrice(item.priceCents)} each
+                    <p className="text-xs font-mono mt-1 flex items-baseline gap-2">
+                      <span className="font-semibold text-[#b91c1c] tabular-nums">{formatPrice(item.priceCents)} each</span>
+                      {item.originalPriceCents && item.originalPriceCents > item.priceCents && (
+                        <span className="text-neutral-400 line-through tabular-nums">{formatPrice(item.originalPriceCents)}</span>
+                      )}
                     </p>
                     <span className="text-[11px] text-[#047857] flex items-center gap-1 mt-1 font-medium">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#10b981]" />
@@ -165,9 +176,14 @@ export function CartClient() {
 
                   {/* Line Total */}
                   <div className="text-right min-w-[100px]">
-                    <span className="font-mono text-base font-semibold text-neutral-950 block">
+                    <span className="font-mono text-base font-semibold text-[#b91c1c] block tabular-nums">
                       {formatPrice(item.priceCents * item.qty)}
                     </span>
+                    {item.originalPriceCents && item.originalPriceCents > item.priceCents && (
+                      <span className="font-mono text-xs text-neutral-400 line-through block tabular-nums">
+                        {formatPrice(item.originalPriceCents * item.qty)}
+                      </span>
+                    )}
                     <button
                       type="button"
                       onClick={() => removeItem(item.productId, item.size)}
@@ -198,8 +214,14 @@ export function CartClient() {
           <div className="py-4 space-y-3 text-sm">
             <div className="flex justify-between text-neutral-600">
               <span>Subtotal</span>
-              <span className="font-mono font-medium text-neutral-950">{formatPrice(subtotalCents)}</span>
+              <span className="font-mono font-medium text-neutral-950 tabular-nums">{formatPrice(subtotalCents)}</span>
             </div>
+            {totalSavingsCents > 0 && (
+              <div className="flex justify-between text-[#b91c1c] text-xs">
+                <span className="font-medium">Black Friday Savings</span>
+                <span className="font-mono font-semibold tabular-nums">-{formatPrice(totalSavingsCents)}</span>
+              </div>
+            )}
             <div className="flex justify-between text-neutral-600 text-xs">
               <span>Insured Express Shipping (1–2 Business Days)</span>
               <span className="text-[#047857] font-semibold">COMPLIMENTARY</span>

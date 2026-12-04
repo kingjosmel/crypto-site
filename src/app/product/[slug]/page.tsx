@@ -104,17 +104,29 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Right Column: Sticky Purchase Module */}
           <div className="lg:col-span-5 lg:sticky lg:top-28 flex flex-col justify-between">
             <div className="pb-6 border-b border-[#dcdcdc]">
-              <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#6b6b6b] block mb-2">
-                {product.brand}
-              </span>
+              <div className="flex items-center justify-between gap-2 mb-2">
+                <span className="text-xs uppercase font-bold tracking-[0.2em] text-[#6b6b6b]">
+                  {product.brand}
+                </span>
+                {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+                  <span className="text-[10.5px] font-mono font-bold uppercase tracking-wider text-[#b91c1c]">
+                    Black Friday · Save {formatPrice(product.originalPriceCents - product.priceCents).replace(".00", "")} (-{product.discountPercent || Math.round(((product.originalPriceCents - product.priceCents) / product.originalPriceCents) * 100)}%)
+                  </span>
+                )}
+              </div>
               <h1 className="font-serif text-3xl sm:text-4xl text-neutral-950 font-normal leading-tight tracking-tight mb-3">
                 {product.name}
               </h1>
 
-              <div className="flex items-baseline gap-4 mb-4">
-                <span className="font-mono text-2xl sm:text-3xl font-semibold text-neutral-950">
+              <div className="flex flex-wrap items-baseline gap-3 mb-4">
+                <span className="font-mono text-2xl sm:text-3xl font-bold text-[#b91c1c] tabular-nums">
                   {formatPrice(product.priceCents)}
                 </span>
+                {product.originalPriceCents && product.originalPriceCents > product.priceCents && (
+                  <span className="font-mono text-lg text-neutral-400 line-through tabular-nums">
+                    {formatPrice(product.originalPriceCents)}
+                  </span>
+                )}
                 <span className="text-xs text-neutral-500 font-mono">
                   USD · Insured USA Shipping Included
                 </span>
@@ -229,6 +241,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
         <StickyMobileBar
           productName={product.name}
           priceCents={product.priceCents}
+          originalPriceCents={product.originalPriceCents}
           productId={product._id}
           slug={product.slug}
           imageUrl={product.images[0]?.url}

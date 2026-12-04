@@ -59,6 +59,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         slug: product.slug,
         name: formattedName,
         priceCents: product.priceCents,
+        originalPriceCents: product.originalPriceCents,
         imageUrl: mainImage,
         size: selectedSize || undefined,
       });
@@ -95,6 +96,7 @@ export function ProductPurchasePanel({ product }: ProductPurchasePanelProps) {
         slug: product.slug,
         name: formattedName,
         priceCents: product.priceCents,
+        originalPriceCents: product.originalPriceCents,
         imageUrl: mainImage,
         size: selectedSize || undefined,
       });

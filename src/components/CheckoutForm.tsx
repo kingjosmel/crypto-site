@@ -165,6 +165,7 @@ export function CheckoutForm() {
               slug: product.slug,
               name: product.name,
               priceCents: product.priceCents,
+              originalPriceCents: product.originalPriceCents,
               imageUrl: product.images[0]?.url,
             });
           }
@@ -1649,14 +1650,24 @@ export function CheckoutForm() {
                         Size: {item.size}
                       </span>
                     )}
-                    <span className="text-[11px] text-neutral-500 block mt-0.5 font-mono">
-                      {formatPrice(item.priceCents)} each
+                    <span className="text-[11px] flex items-baseline gap-1.5 mt-0.5 font-mono">
+                      <span className="text-[#b91c1c] font-semibold tabular-nums">{formatPrice(item.priceCents)} each</span>
+                      {item.originalPriceCents && item.originalPriceCents > item.priceCents && (
+                        <span className="text-neutral-400 line-through tabular-nums">{formatPrice(item.originalPriceCents)}</span>
+                      )}
                     </span>
                   </div>
 
-                  <span className="text-xs font-mono font-semibold text-neutral-950">
-                    {formatPrice(item.priceCents * item.qty)}
-                  </span>
+                  <div className="text-right">
+                    <span className="text-xs font-mono font-semibold text-neutral-950 block tabular-nums">
+                      {formatPrice(item.priceCents * item.qty)}
+                    </span>
+                    {item.originalPriceCents && item.originalPriceCents > item.priceCents && (
+                      <span className="text-[10.5px] font-mono text-neutral-400 line-through block tabular-nums">
+                        {formatPrice(item.originalPriceCents * item.qty)}
+                      </span>
+                    )}
+                  </div>
                 </div>
               ))}
             </div>
@@ -1694,8 +1705,26 @@ export function CheckoutForm() {
             <div className="pt-4 border-t border-[#dcdcdc] space-y-2.5 text-xs">
               <div className="flex justify-between text-neutral-600">
                 <span>Subtotal</span>
-                <span className="font-mono text-neutral-950 font-medium">{formatPrice(subtotalCents)}</span>
+                <span className="font-mono text-neutral-950 font-medium tabular-nums">{formatPrice(subtotalCents)}</span>
               </div>
+              {cart.some((i) => i.originalPriceCents && i.originalPriceCents > i.priceCents) && (
+                <div className="flex justify-between text-[#b91c1c]">
+                  <span className="font-medium">Black Friday Savings</span>
+                  <span className="font-mono font-semibold tabular-nums">
+                    -
+                    {formatPrice(
+                      cart.reduce(
+                        (acc, i) =>
+                          acc +
+                          (i.originalPriceCents && i.originalPriceCents > i.priceCents
+                            ? (i.originalPriceCents - i.priceCents) * i.qty
+                            : 0),
+                        0
+                      )
+                    )}
+                  </span>
+                </div>
+              )}
               {discountApplied && (
                 <div className="flex justify-between text-[#047857]">
                   <span>Promotion (10% off)</span>

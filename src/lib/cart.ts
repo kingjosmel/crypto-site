@@ -3,6 +3,7 @@ export type CartItem = {
   slug: string;
   name: string;
   priceCents: number;
+  originalPriceCents?: number;
   imageUrl?: string;
   size?: string;
   qty: number;
@@ -176,6 +177,8 @@ export function addToCart(item: Omit<CartItem, "qty">): CartItem[] {
   );
   if (existing) {
     existing.qty = Math.min(10, existing.qty + 1);
+    existing.priceCents = item.priceCents;
+    if (item.originalPriceCents) existing.originalPriceCents = item.originalPriceCents;
   } else {
     cart.push({ ...item, qty: 1 });
   }
